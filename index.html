@@ -5,20 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>JUEGO DEL AHORCADO</title>
     <link rel="stylesheet" href="./css/style.css" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="manifest" href="./site.webmanifest" />
     <meta name="msapplication-TileColor" content="#da532c" />
     <meta name="theme-color" content="#ffffff" />
   </head>
   <body>
     <h1>AHORCADO</h1>
-    <button id="jugar">JUGAR</button>
-    <p id="palabra"></p>
-    <img src="./imagenes/ahorcado.png" alt="Imagen de juego ahorcado" />
-    <h2>Te quedan <span id="vidas">6</span> intentos.</h2>
-    <section id="letras">
+    <div class="stats-container">
+      <span title="Racha Actual">🔥 <span id="racha">0</span></span>
+      <span title="Mejor Racha">🏆 <span id="mejor-racha">0</span></span>
+      <span title="Victorias">✅ <span id="victorias">0</span></span>
+      <span title="Derrotas">❌ <span id="derrotas">0</span></span>
+    </div>
+    <div class="controls-container">
+      <select id="categoria" aria-label="Selecciona una categoría">
+        <option value="animales">Animales</option>
+        <option value="frutas">Frutas</option>
+        <option value="paises">Países</option>
+        <option value="objetos">Objetos</option>
+      </select>
+      <button id="jugar" aria-label="Empezar juego">JUGAR</button>
+      <button id="mute" title="Silenciar sonidos" aria-label="Alternar silencio">🔊</button>
+    </div>
+    <p id="palabra" aria-live="polite" aria-label="Palabra a adivinar"></p>
+    <div class="game-container">
+      <img src="./imagenes/ahorcado.png" alt="Imagen de juego ahorcado" />
+    </div>
+    <h2 aria-live="polite">
+      Te quedan <span id="vidas">6</span> intentos
+      <button id="pista" title="Usar pista (-1 vida)" aria-label="Usar pista, cuesta una vida">💡</button>
+    </h2>
+    <section id="letras" aria-label="Teclado virtual">
       <button id="a">A</button>
       <button id="b">B</button>
       <button id="c">C</button>
@@ -51,15 +71,12 @@
     <div id="popup" class="popup">
       <div class="popupContenido">
         <p id="popupMensaje"></p>
-        <input
-          type="button"
-          value="Reiniciar"
-          id="reiniciar"
-          onclick="reiniciar()"
-        />
+        <button id="reiniciar" class="btn-popup">Reiniciar</button>
+        <button id="continuar" class="btn-popup" style="display: none;">Continuar</button>
       </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script src="./js/script.js"></script>
   </body>
 </html>

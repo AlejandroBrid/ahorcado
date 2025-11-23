@@ -13,12 +13,13 @@ body {
   background-size: cover;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  font-family: Roboto;
+  font-family: Roboto, sans-serif;
 }
 
 img {
-  max-width: 100vw;
+  max-width: 100%;
   height: auto;
+  display: block; /* Evita espacio extra debajo de la imagen */
 }
 
 #letras button {
@@ -73,14 +74,16 @@ p {
 
 #letras button.teclaErronea {
   background-image: url('../imagenes/piedra3-removebg-preview.png');
-  mix-blend-mode: multiply;
+  filter: brightness(0.5)  saturate(1.5); /* Tinte rojizo */
   color: rgba(255, 0, 0, 0.9);
+  cursor: not-allowed;
 }
 
 #letras button.teclaCorrecta {
   background-image: url('../imagenes/piedra3-removebg-preview.png');
-  mix-blend-mode: multiply;
+  filter: brightness(0.5)  saturate(1.5); /* Tinte verdoso */
   color: rgba(0, 255, 0, 0.9);
+  cursor: not-allowed;
 }
 
 .popup {
@@ -118,7 +121,7 @@ p#popupMensaje {
   color: rgb(255, 255, 255);
 }
 
-input {
+.btn-popup {
   width: 130px;
   height: 45px;
   border-radius: 3rem;
@@ -128,6 +131,12 @@ input {
   background-color: rgba(0, 0, 0, 0.552);
   color: white;
   outline: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-popup:hover {
+  background-color: rgba(0, 0, 0, 0.8);
 }
 
 .popupGanador {
@@ -145,6 +154,39 @@ h3 {
   font-size: 2rem;
   margin-bottom: 0;
 }
+
+.stats-container {
+  position: fixed;
+  bottom: 5px;
+  right: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #333;
+  background-color: transparent;
+  padding: 5px;
+  z-index: 100;
+}
+
+.controls-container {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+#categoria {
+  padding: 5px;
+  border-radius: 3px;
+  border: none;
+  background-color: #f0f0f0;
+  font-family: Roboto, sans-serif;
+  cursor: pointer;
+  height: 25px;
+}
+
 #jugar {
   position: relative;
   border: none;
@@ -156,6 +198,25 @@ h3 {
   border-radius: 3px;
   cursor: pointer;
   font-family: sans-serif;
+}
+
+#mute {
+  border: none;
+  outline: none;
+  width: 30px;
+  height: 25px;
+  background-color: #f0f0f0;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+#mute:hover {
+  background-color: #e0e0e0;
 }
 
 button#jugar:active::before {
@@ -213,5 +274,130 @@ button#jugar:active {
   }
   h2 {
     padding: 1.5rem;
+  }
+}
+
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.shake {
+  animation: shake 0.5s;
+  animation-iteration-count: 1;
+}
+
+.simular-click {
+  transform: scale(0.95);
+  filter: brightness(0.8);
+  transition: transform 0.1s, filter 0.1s;
+}
+
+.game-container {
+  position: relative;
+  display: inline-block;
+  max-width: 90vw; /* Asegura que no se salga en móviles */
+}
+
+#pista {
+  background-color: #ffeb3b;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: transform 0.2s, background-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-left: 10px;
+}
+
+#pista:hover {
+  transform: scale(1.1);
+  background-color: #fdd835;
+}
+
+#pista:active {
+  transform: scale(0.95);
+}
+
+#pista:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+
+  .controls-container {
+    margin-bottom: 10px;
+  }
+
+  #palabra {
+    font-size: 2.3rem;
+    min-height: 2.7rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .game-container img {
+    max-height: 32vh;
+    width: auto;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    margin-top: 10px;
+    padding: 0.5rem;
+  }
+
+  #letras button {
+    width: 45px; /* Un poco más grandes */
+    height: 45px;
+    font-size: 1.1rem;
+    padding: 2px;
+    margin: 2px; /* Separación para toque */
+  }
+  
+  #pista {
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+  }
+  
+  /* Ajustar contenedor de stats para que no estorbe */
+  .stats-container {
+    position: static; /* Ya no fijo abajo */
+    margin-bottom: 10px;
+    justify-content: center;
+    width: 100%;
+    font-size: 0.8rem;
   }
 }
