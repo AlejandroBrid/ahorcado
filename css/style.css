@@ -102,6 +102,7 @@ p {
   background-size: 30%;
   background-position: 47% 65%;
   background-repeat: no-repeat;
+  z-index: 1000; /* Asegurar que esté por encima de todo */
 }
 
 .popupContenido {
